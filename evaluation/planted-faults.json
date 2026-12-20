@@ -1,0 +1,19 @@
+{
+  "caught": 3,
+  "total": 3,
+  "rate": 1.0,
+  "faults": [
+    {
+      "fault": "status word changed",
+      "caught": true
+    },
+    {
+      "fault": "factory name changed",
+      "caught": true
+    },
+    {
+      "fault": "json key removed",
+      "caught": true
+    }
+  ]
+}

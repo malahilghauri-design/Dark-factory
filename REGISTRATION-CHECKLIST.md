@@ -1,0 +1,11 @@
+# Registration checklist
+- [ ] Register free on official Starfield Labs page (Google/GitHub/email)
+- [ ] Create free BAND account at app.band.ai, no card
+- [ ] Install BAND Desktop, add CLI/plugin, run readiness checks
+- [ ] Create 3 seats: Planner, Builder, Checker with mandates/
+- [ ] Connect models (open-weight API preferred, no GPU needed)
+- [ ] Read secret task when revealed, paste only into room job brief
+- [ ] Kick-off 14 Dec 22:00 PKT Discord Q&A
+- [ ] Record BAND room during submitted run for video
+- [ ] Test clean container, no outbound network
+- [ ] Submit before 21 Dec 22:00 PKT: repo, FACTORY.md, mandates, room export, video, PDF

@@ -1,0 +1,127 @@
+{
+  "system": "ARGUS adversarial factory + PROOFCHAIN evidence gate, LOCAL simulation only, no BAND run",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "no double booking of same slot",
+      "invariant": "book twice same slot -> second rejected"
+    },
+    {
+      "id": "R2",
+      "text": "retry with same idempotency key does not duplicate charge",
+      "invariant": "charge twice same key -> balance moves once"
+    },
+    {
+      "id": "R3",
+      "text": "balance never negative",
+      "invariant": "overdraw rejected, balance unchanged"
+    },
+    {
+      "id": "R4",
+      "text": "cancellation frees slot, history kept",
+      "invariant": "cancel then rebook works, history length grows"
+    },
+    {
+      "id": "R5",
+      "text": "refund restores balance exactly once",
+      "invariant": "double refund -> second rejected"
+    },
+    {
+      "id": "R6",
+      "text": "timezone boundary: booking date stored as given",
+      "invariant": "date string round-trips unchanged"
+    }
+  ],
+  "rows": [
+    {
+      "fault": "clean",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": true,
+      "failed_requirements": []
+    },
+    {
+      "fault": "double_booking",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": false,
+      "failed_requirements": [
+        "R1"
+      ]
+    },
+    {
+      "fault": "duplicate_charge",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": false,
+      "failed_requirements": [
+        "R2"
+      ]
+    },
+    {
+      "fault": "negative_balance",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": false,
+      "failed_requirements": [
+        "R3"
+      ]
+    },
+    {
+      "fault": "history_wipe",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": false,
+      "failed_requirements": [
+        "R4"
+      ]
+    },
+    {
+      "fault": "double_refund",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": false,
+      "failed_requirements": [
+        "R5"
+      ]
+    },
+    {
+      "fault": "tz_shift",
+      "b0_accepts": true,
+      "b1_accepts": true,
+      "argus_accepts": false,
+      "failed_requirements": [
+        "R6"
+      ]
+    }
+  ],
+  "fault_catch_rate": {
+    "B0": 0.0,
+    "B1": 0.0,
+    "P1_ARGUS": 1.0
+  },
+  "false_rejection_clean": {
+    "B0": false,
+    "B1": false,
+    "P1_ARGUS": false
+  },
+  "cost_model_simulated_tokens": {
+    "B0_self_verify": {
+      "tokens_per_stage": 4000,
+      "catch_rate": 0.0,
+      "tokens_per_fault_caught": null
+    },
+    "B1_builder_tests": {
+      "tokens_per_stage": 7000,
+      "catch_rate": 0.0,
+      "tokens_per_fault_caught": null
+    },
+    "P1_ARGUS_PROOFCHAIN": {
+      "tokens_per_stage": 15000,
+      "catch_rate": 1.0,
+      "tokens_per_fault_caught": 15000
+    }
+  },
+  "honest_limits": "6 planted invariant faults in a toy service; proves gate logic locally, not BAND teamwork, model quality, or real task pass rate",
+  "runtime_seconds": 0.0
+}
